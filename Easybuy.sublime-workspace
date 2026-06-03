@@ -1,0 +1,1040 @@
+{
+	"auto_complete":
+	{
+		"selected_items":
+		[
+		]
+	},
+	"buffers":
+	[
+		{
+			"file": "server.js",
+			"settings":
+			{
+				"buffer_size": 607,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					{
+						"event":
+						{
+							"modifier_keys":
+							{
+							},
+							"text_point": 0,
+							"x": 226.23046875,
+							"y": 43.59375
+						}
+					},
+					"AQAAAAAAAAAAAAAANAEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					3,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAAAAAAAAAAAAAAAAAAAAAA3AQAAY29uc3QgZXhwcmVzcyA9IHJlcXVpcmUoImV4cHJlc3MiKTsKY29uc3QgY29ycyA9IHJlcXVpcmUoImNvcnMiKTsKCmNvbnN0IGFwcCA9IGV4cHJlc3MoKTsKCmFwcC51c2UoY29ycygpKTsKYXBwLnVzZShleHByZXNzLmpzb24oKSk7CgphcHAuZ2V0KCIvIiwgKHJlcSwgcmVzKSA9PiB7CiAgICByZXMuc2VuZCgiRWFzeSBCdXkgQmFja2VuZCBSdW5uaW5nIPCfmoAiKTsKfSk7Cgpjb25zdCBQT1JUID0gNTAwMDsKCmFwcC5saXN0ZW4oUE9SVCwgKCkgPT4gewogICAgY29uc29sZS5sb2coYFNlcnZlciBydW5uaW5nIG9uIGh0dHA6Ly9sb2NhbGhvc3Q",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAA0AQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					4,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAQwEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					5,
+					1,
+					"insert",
+					{
+						"characters": "a"
+					},
+					"AQAAAEMBAAAAAAAARAEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAQwEAAAAAAABDAQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					7,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAAAAAAAAAAAAAAAAAAAAABHAQAAY29uc3QgZXhwcmVzcyA9IHJlcXVpcmUoImV4cHJlc3MiKTsKY29uc3QgY29ycyA9IHJlcXVpcmUoImNvcnMiKTsKCmNvbnN0IGFwcCA9IGV4cHJlc3MoKTsKCmFwcC51c2UoY29ycygpKTsKYXBwLnVzZShleHByZXNzLmpzb24oKSk7CgphcHAuZ2V0KCIvIiwgKHJlcSwgcmVzKSA9PiB7CiAgICByZXMuc2VuZCgiRWFzeSBCdXkgQmFja2VuZCBSdW5uaW5nIPCfmoAiKTsKfSk7Cgpjb25zdCBQT1JUID0gNTAwMDsKCmFwcC5saXN0ZW4oUE9SVCwgKCkgPT4gewogICAgY29uc29sZS5sb2coYFNlcnZlciBydW5uaW5nIG9uIGh0dHA6Ly9sb2NhbGhvc3Q6JHtQT1JUfWApOwp9KTth",
+					"AQAAAAAAAAABAAAAAAAAAAAAAABEAQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					8,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAlAEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					10,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAAAAAAAAAAAAAAAAAAAAACXAQAAY29uc3QgZXhwcmVzcyA9IHJlcXVpcmUoImV4cHJlc3MiKTsKY29uc3QgY29ycyA9IHJlcXVpcmUoImNvcnMiKTsKCmNvbnN0IGF1dGhSb3V0ZXMgPSByZXF1aXJlKCIuL3JvdXRlcy9hdXRoIik7Cgpjb25zdCBhcHAgPSBleHByZXNzKCk7CgphcHAudXNlKGNvcnMoKSk7CmFwcC51c2UoZXhwcmVzcy5qc29uKCkpOwoKYXBwLnVzZSgiL2FwaS9hdXRoIiwgYXV0aFJvdXRlcyk7CgphcHAuZ2V0KCIvIiwgKHJlcSwgcmVzKSA9PiB7CiAgICByZXMuc2VuZCgiRWFzeSBCdXkgQmFja2VuZCBSdW5uaW5nIPCfmoAiKTsKfSk7Cgpjb25zdCBQT1JUID0gNTAwMDsKCmFwcC5saXN0ZW4oUE9SVCwgKCkgPT4gewogICAgY29uc29sZS5sb2coYFNlcnZlciBydW5uaW5nIG9uIGh0dHA6Ly9sb2NhbGhvc3Q6JHtQT1JUfWApOwp9KTs",
+					"AQAAAAAAAAABAAAAAAAAAAAAAACUAQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					11,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAlAEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					14,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AQAAAIcAAAAAAAAAiAAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAhwAAAAAAAACHAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					15,
+					1,
+					"paste",
+					null,
+					"AQAAAIgAAAAAAAAA9QAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAiAAAAAAAAACIAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					18,
+					1,
+					"cut",
+					{
+						"event":
+						{
+							"modifier_keys":
+							{
+							},
+							"text_point": 229,
+							"x": 434.29296875,
+							"y": 164.65234375
+						}
+					},
+					"AQAAAMUAAAAAAAAAxQAAAAAAAAAxAAAAYXBwLnVzZSgiL2FwaS90cmFuc2FjdGlvbnMiLCB0cmFuc2FjdGlvblJvdXRlcyk7Cg",
+					"AQAAAAAAAAABAAAAxQAAAAAAAAD2AAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					21,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AQAAABIBAAAAAAAAEwEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAEgEAAAAAAAASAQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					22,
+					1,
+					"paste",
+					null,
+					"AQAAABMBAAAAAAAARAEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAEwEAAAAAAAATAQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					25,
+					1,
+					"cut",
+					{
+						"event":
+						{
+							"modifier_keys":
+							{
+							},
+							"text_point": 160,
+							"x": 376.765625,
+							"y": 130.94921875
+						}
+					},
+					"AQAAAIgAAAAAAAAAiAAAAAAAAAA8AAAAY29uc3QgdHJhbnNhY3Rpb25Sb3V0ZXMgPSByZXF1aXJlKCIuL3JvdXRlcy90cmFuc2FjdGlvbnMiKTsK",
+					"AQAAAAAAAAABAAAAiAAAAAAAAADEAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					30,
+					1,
+					"paste",
+					null,
+					"AQAAAHAAAAAAAAAArAAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAcAAAAAAAAABwAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					35,
+					1,
+					"paste",
+					null,
+					"AQAAAMQAAAAAAAAAIQEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAxAAAAAAAAADEAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					42,
+					1,
+					"cut",
+					{
+						"event":
+						{
+							"modifier_keys":
+							{
+							},
+							"text_point": 283,
+							"x": 448.0078125,
+							"y": 182.56640625
+						}
+					},
+					"AQAAAPkAAAAAAAAA+QAAAAAAAAApAAAAYXBwLnVzZSgiL2FwaS9wcm9kdWN0cyIsIHByb2R1Y3RSb3V0ZXMpOwo",
+					"AQAAAAAAAAABAAAA+QAAAAAAAAAiAQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					45,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AQAAAHcBAAAAAAAAeAEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAdwEAAAAAAAB3AQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					46,
+					1,
+					"paste",
+					null,
+					"AQAAAHgBAAAAAAAAoQEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAeAEAAAAAAAB4AQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					49,
+					1,
+					"cut",
+					{
+						"event":
+						{
+							"modifier_keys":
+							{
+							},
+							"text_point": 204,
+							"x": 263.5390625,
+							"y": 148.91015625
+						}
+					},
+					"AQAAAMQAAAAAAAAAxAAAAAAAAAA0AAAAY29uc3QgcHJvZHVjdFJvdXRlcyA9IHJlcXVpcmUoIi4vcm91dGVzL3Byb2R1Y3RzIik7Cg",
+					"AQAAAAAAAAABAAAAxAAAAAAAAAD4AAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					52,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AQAAAKsAAAAAAAAArAAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqwAAAAAAAACrAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					53,
+					1,
+					"paste",
+					null,
+					"AQAAAKwAAAAAAAAA4AAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAArAAAAAAAAACsAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					56,
+					1,
+					"left_delete",
+					null,
+					"AQAAAOEAAAAAAAAA4QAAAAAAAAABAAAACg",
+					"AQAAAAAAAAABAAAA4gAAAAAAAADiAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					59,
+					1,
+					"left_delete",
+					null,
+					"AQAAAPkAAAAAAAAA+QAAAAAAAAABAAAACg",
+					"AQAAAAAAAAABAAAA+gAAAAAAAAD6AAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					62,
+					1,
+					"left_delete",
+					null,
+					"AQAAAKEBAAAAAAAAoQEAAAAAAAABAAAACg",
+					"AQAAAAAAAAABAAAAoQEAAAAAAACiAQAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "routes/products.js",
+			"settings":
+			{
+				"buffer_size": 1021,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					{
+						"event":
+						{
+							"modifier_keys":
+							{
+							},
+							"text_point": 0,
+							"x": 236.41796875,
+							"y": 61.9296875
+						}
+					},
+					"AQAAAAAAAAAAAAAA/QMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"contents": "const sqlite3 = require(\"sqlite3\").verbose();\n\nconst db = new sqlite3.Database(\"./easybuy.db\");\n\n// USERS TABLE\ndb.run(`\nCREATE TABLE IF NOT EXISTS users (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    name TEXT,\n    email TEXT UNIQUE,\n    password TEXT,\n    role TEXT,\n    referral_code TEXT,\n    referred_by TEXT\n)\n`);\n\n// REFERRALS TABLE\ndb.run(`\nCREATE TABLE IF NOT EXISTS referrals (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    referrer_id INTEGER,\n    referred_user_id INTEGER,\n    created_at DATETIME DEFAULT CURRENT_TIMESTAMP\n)\n`);\n//PRODUCTS DETAILS\ndb.run(`\nCREATE TABLE IF NOT EXISTS products (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    name TEXT,\n    price REAL,\n    seller_id INTEGER,\n    created_at DATETIME DEFAULT CURRENT_TIMESTAMP\n)\n`);\n//WALLET DETAILS\ndb.run(`\nCREATE TABLE IF NOT EXISTS wallets (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    user_id INTEGER,\n    balance REAL DEFAULT 0\n)\n`);\n\nconsole.log(\"Database connected\");\n\nmodule.exports = db;",
+			"file": "db.js",
+			"file_size": 599,
+			"file_write_time": 134248798413926266,
+			"settings":
+			{
+				"buffer_size": 976,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					{
+						"event":
+						{
+							"modifier_keys":
+							{
+							},
+							"text_point": 0,
+							"x": 228.0078125,
+							"y": 48.1328125
+						}
+					},
+					"AQAAAAAAAAAAAAAAegEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					3,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAAAAAAAAAAAAAAAAAAAAAB6AQAAY29uc3Qgc3FsaXRlMyA9IHJlcXVpcmUoInNxbGl0ZTMiKS52ZXJib3NlKCk7Cgpjb25zdCBkYiA9IG5ldyBzcWxpdGUzLkRhdGFiYXNlKCIuL2Vhc3lidXkuZGIiKTsKCi8vIFVTRVJTIFRBQkxFCmRiLnJ1bihgCkNSRUFURSBUQUJMRSBJRiBOT1QgRVhJU1RTIHVzZXJzICgKICAgIGlkIElOVEVHRVIgUFJJTUFSWSBLRVkgQVVUT0lOQ1JFTUVOVCwKICAgIG5hbWUgVEVYVCwKICAgIGVtYWlsIFRFWFQgVU5JUVVFLAogICAgcGFzc3dvcmQgVEVYVCwKICAgIHJvbGUgVEVYVCwKICAgIHJlZmVycmFsX2NvZGUgVEVYVCwKICAgIHJlZmVycmVkX2J5IFRFWFQKKQpgKTsKCmNvbnNvbGUubG9nKCJEYXRhYmFzZSBjb25uZWN0ZWQiKTsKCm1vZHVsZS5leHBvcnRzID0gZGI7",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAB6AQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					4,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAegEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					5,
+					1,
+					"insert",
+					{
+						"characters": "s"
+					},
+					"AQAAAHoBAAAAAAAAewEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAegEAAAAAAAB6AQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					9,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAAAAAAAAAAAAAAAAAAAAAB7AQAAY29uc3Qgc3FsaXRlMyA9IHJlcXVpcmUoInNxbGl0ZTMiKS52ZXJib3NlKCk7Cgpjb25zdCBkYiA9IG5ldyBzcWxpdGUzLkRhdGFiYXNlKCIuL2Vhc3lidXkuZGIiKTsKCi8vIFVTRVJTIFRBQkxFCmRiLnJ1bihgCkNSRUFURSBUQUJMRSBJRiBOT1QgRVhJU1RTIHVzZXJzICgKICAgIGlkIElOVEVHRVIgUFJJTUFSWSBLRVkgQVVUT0lOQ1JFTUVOVCwKICAgIG5hbWUgVEVYVCwKICAgIGVtYWlsIFRFWFQgVU5JUVVFLAogICAgcGFzc3dvcmQgVEVYVCwKICAgIHJvbGUgVEVYVCwKICAgIHJlZmVycmFsX2NvZGUgVEVYVCwKICAgIHJlZmVycmVkX2J5IFRFWFQKKQpgKTsKCmNvbnNvbGUubG9nKCJEYXRhYmFzZSBjb25uZWN0ZWQiKTsKCm1vZHVsZS5leHBvcnRzID0gZGI7cw",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAB7AQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					10,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAVwIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					13,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AQAAAB0CAAAAAAAAHgIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAHQIAAAAAAAAdAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					14,
+					1,
+					"paste",
+					null,
+					"AQAAAB4CAAAAAAAA5AIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAHgIAAAAAAAAeAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					15,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AQAAAOQCAAAAAAAA5QIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA5AIAAAAAAADkAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					16,
+					1,
+					"paste",
+					null,
+					"AQAAAOUCAAAAAAAAcgMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA5QIAAAAAAADlAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					19,
+					1,
+					"insert",
+					{
+						"characters": "\n/"
+					},
+					"AgAAAB0CAAAAAAAAHgIAAAAAAAAAAAAAHgIAAAAAAAAfAgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAHQIAAAAAAAAdAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					20,
+					1,
+					"insert",
+					{
+						"characters": "/"
+					},
+					"AQAAAB8CAAAAAAAAIAIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAHwIAAAAAAAAfAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					21,
+					1,
+					"insert",
+					{
+						"characters": "pr"
+					},
+					"AgAAACACAAAAAAAAIQIAAAAAAAAAAAAAIQIAAAAAAAAiAgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAIAIAAAAAAAAgAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					22,
+					2,
+					"left_delete",
+					null,
+					"AgAAACECAAAAAAAAIQIAAAAAAAABAAAAciACAAAAAAAAIAIAAAAAAAABAAAAcA",
+					"AQAAAAAAAAABAAAAIgIAAAAAAAAiAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					23,
+					1,
+					"insert",
+					{
+						"characters": "PROD"
+					},
+					"BAAAACACAAAAAAAAIQIAAAAAAAAAAAAAIQIAAAAAAAAiAgAAAAAAAAAAAAAiAgAAAAAAACMCAAAAAAAAAAAAACMCAAAAAAAAJAIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAIAIAAAAAAAAgAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					24,
+					1,
+					"insert",
+					{
+						"characters": "UCTS"
+					},
+					"BAAAACQCAAAAAAAAJQIAAAAAAAAAAAAAJQIAAAAAAAAmAgAAAAAAAAAAAAAmAgAAAAAAACcCAAAAAAAAAAAAACcCAAAAAAAAKAIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAJAIAAAAAAAAkAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					25,
+					1,
+					"insert",
+					{
+						"characters": " DETAILS"
+					},
+					"CAAAACgCAAAAAAAAKQIAAAAAAAAAAAAAKQIAAAAAAAAqAgAAAAAAAAAAAAAqAgAAAAAAACsCAAAAAAAAAAAAACsCAAAAAAAALAIAAAAAAAAAAAAALAIAAAAAAAAtAgAAAAAAAAAAAAAtAgAAAAAAAC4CAAAAAAAAAAAAAC4CAAAAAAAALwIAAAAAAAAAAAAALwIAAAAAAAAwAgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAKAIAAAAAAAAoAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					28,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AQAAAPcCAAAAAAAA+AIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA9wIAAAAAAAD3AgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					29,
+					1,
+					"insert",
+					{
+						"characters": "//W"
+					},
+					"AwAAAPgCAAAAAAAA+QIAAAAAAAAAAAAA+QIAAAAAAAD6AgAAAAAAAAAAAAD6AgAAAAAAAPsCAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA+AIAAAAAAAD4AgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					30,
+					1,
+					"insert",
+					{
+						"characters": "ALLET"
+					},
+					"BQAAAPsCAAAAAAAA/AIAAAAAAAAAAAAA/AIAAAAAAAD9AgAAAAAAAAAAAAD9AgAAAAAAAP4CAAAAAAAAAAAAAP4CAAAAAAAA/wIAAAAAAAAAAAAA/wIAAAAAAAAAAwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA+wIAAAAAAAD7AgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					31,
+					1,
+					"insert",
+					{
+						"characters": " DETAILS"
+					},
+					"CAAAAAADAAAAAAAAAQMAAAAAAAAAAAAAAQMAAAAAAAACAwAAAAAAAAAAAAACAwAAAAAAAAMDAAAAAAAAAAAAAAMDAAAAAAAABAMAAAAAAAAAAAAABAMAAAAAAAAFAwAAAAAAAAAAAAAFAwAAAAAAAAYDAAAAAAAAAAAAAAYDAAAAAAAABwMAAAAAAAAAAAAABwMAAAAAAAAIAwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "routes/transactions.js",
+			"settings":
+			{
+				"buffer_size": 1547,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					{
+						"event":
+						{
+							"modifier_keys":
+							{
+							},
+							"text_point": 0,
+							"x": 241.47265625,
+							"y": 60.53515625
+						}
+					},
+					"AQAAAAAAAAAAAAAACwYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "models/userModel.js",
+			"settings":
+			{
+				"buffer_size": 613,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					{
+						"event":
+						{
+							"modifier_keys":
+							{
+							},
+							"text_point": 0,
+							"x": 270.41015625,
+							"y": 61.6875
+						}
+					},
+					"AQAAAAAAAAAAAAAASQIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					3,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAAAAAAAAAAAAAAAAAAAAABJAgAAY29uc3QgZGIgPSByZXF1aXJlKCIuLi9kYiIpOwoKY29uc3QgY3JlYXRlVXNlciA9IChuYW1lLCBlbWFpbCwgcGFzc3dvcmQsIHJvbGUsIHJlZmVycmFsX2NvZGUsIHJlZmVycmVkX2J5LCBjYWxsYmFjaykgPT4gewogICAgY29uc3Qgc3FsID0gYAogICAgICAgIElOU0VSVCBJTlRPIHVzZXJzIChuYW1lLCBlbWFpbCwgcGFzc3dvcmQsIHJvbGUsIHJlZmVycmFsX2NvZGUsIHJlZmVycmVkX2J5KQogICAgICAgIFZBTFVFUyAoPywgPywgPywgPywgPywgPykKICAgIGA7CgogICAgZGIucnVuKHNxbCwgW25hbWUsIGVtYWlsLCBwYXNzd29yZCwgcm9sZSwgcmVmZXJyYWxfY29kZSwgcmVmZXJyZWRfYnldLCBmdW5jdGlvbiAoZXJyKSB7CiAgICAgICAgY2FsbGJhY2soZXJyLCB0aGlzPy5sYXN0SUQpOwogICAgfSk7Cn07Cgpjb25zdCBmaW5kVXNlckJ5RW1haWwgPSAoZW1haWwsIGNhbGxiYWNrKSA9PiB7CiAgICBkYi5nZXQoYFNFTEVDVCAqIEZST00gdXNlcnMgV0hFUkUgZW1haWwgPSA/YCwgW2VtYWlsXSwgY2FsbGJhY2spOwp9OwoKbW9kdWxlLmV4cG9ydHMgPSB7CiAgICBjcmVhdGVVc2VyLAogICAgZmluZFVzZXJCeUVtYWlsCn07",
+					"AQAAAAAAAAABAAAAAAAAAAAAAABJAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					4,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAZQIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "routes/auth.js",
+			"settings":
+			{
+				"buffer_size": 2452,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					{
+						"event":
+						{
+							"modifier_keys":
+							{
+							},
+							"text_point": 0,
+							"x": 291.05078125,
+							"y": 60.734375
+						}
+					},
+					"AQAAAAAAAAAAAAAAUgYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					2,
+					1,
+					"insert",
+					{
+						"characters": "a"
+					},
+					"AQAAAFIGAAAAAAAAUwYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAUgYAAAAAAABSBgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					6,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAAAAAAAAAAAAAAAAAAAAABTBgAAY29uc3QgZXhwcmVzcyA9IHJlcXVpcmUoImV4cHJlc3MiKTsKY29uc3QgYmNyeXB0ID0gcmVxdWlyZSgiYmNyeXB0Iik7CmNvbnN0IGp3dCA9IHJlcXVpcmUoImpzb253ZWJ0b2tlbiIpOwpjb25zdCB7IGNyZWF0ZVVzZXIsIGZpbmRVc2VyQnlFbWFpbCB9ID0gcmVxdWlyZSgiLi4vbW9kZWxzL3VzZXJNb2RlbCIpOwoKY29uc3Qgcm91dGVyID0gZXhwcmVzcy5Sb3V0ZXIoKTsKCmNvbnN0IFNFQ1JFVCA9ICJlYXN5YnV5X3NlY3JldCI7CgovLyBSRUdJU1RFUgpyb3V0ZXIucG9zdCgiL3JlZ2lzdGVyIiwgYXN5bmMgKHJlcSwgcmVzKSA9PiB7CiAgICBjb25zdCB7IG5hbWUsIGVtYWlsLCBwYXNzd29yZCwgcm9sZSB9ID0gcmVxLmJvZHk7CgogICAgdHJ5IHsKICAgICAgICBjb25zdCBoYXNoZWRQYXNzd29yZCA9IGF3YWl0IGJjcnlwdC5oYXNoKHBhc3N3b3JkLCAxMCk7CgogICAgICAgIGNyZWF0ZVVzZXIoCiAgICAgICAgICAgIG5hbWUsCiAgICAgICAgICAgIGVtYWlsLAogICAgICAgICAgICBoYXNoZWRQYXNzd29yZCwKICAgICAgICAgICAgcm9sZSB8fCAiYnV5ZXIiLAogICAgICAgICAgICBgUkVGJHtEYXRlLm5vdygpfWAsCiAgICAgICAgICAgIG51bGwsCiAgICAgICAgICAgIChlcnIsIHVzZXJJZCkgPT4gewogICAgICAgICAgICAgICAgaWYgKGVycikgcmV0dXJuIHJlcy5zdGF0dXMoNTAwKS5qc29uKGVycik7CgogICAgICAgICAgICAgICAgcmVzLmpzb24oewogICAgICAgICAgICAgICAgICAgIG1lc3NhZ2U6ICJVc2VyIHJlZ2lzdGVyZWQiLAogICAgICAgICAgICAgICAgICAgIHVzZXJJZAogICAgICAgICAgICAgICAgfSk7CiAgICAgICAgICAgIH0KICAgICAgICApOwogICAgfSBjYXRjaCAoZXJyKSB7CiAgICAgICAgcmVzLnN0YXR1cyg1MDApLmpzb24oZXJyKTsKICAgIH0KfSk7CgovLyBMT0dJTgpyb3V0ZXIucG9zdCgiL2xvZ2luIiwgKHJlcSwgcmVzKSA9PiB7CiAgICBjb25zdCB7IGVtYWlsLCBwYXNzd29yZCB9ID0gcmVxLmJvZHk7CgogICAgZmluZFVzZXJCeUVtYWlsKGVtYWlsLCBhc3luYyAoZXJyLCB1c2VyKSA9PiB7CiAgICAgICAgaWYgKGVyciB8fCAhdXNlcikgewogICAgICAgICAgICByZXR1cm4gcmVzLnN0YXR1cyg0MDApLmpzb24oeyBtZXNzYWdlOiAiVXNlciBub3QgZm91bmQiIH0pOwogICAgICAgIH0KCiAgICAgICAgY29uc3QgbWF0Y2ggPSBhd2FpdCBiY3J5cHQuY29tcGFyZShwYXNzd29yZCwgdXNlci5wYXNzd29yZCk7CgogICAgICAgIGlmICghbWF0Y2gpIHsKICAgICAgICAgICAgcmV0dXJuIHJlcy5zdGF0dXMoNDAwKS5qc29uKHsgbWVzc2FnZTogIldyb25nIHBhc3N3b3JkIiB9KTsKICAgICAgICB9CgogICAgICAgIGNvbnN0IHRva2VuID0gand0LnNpZ24oCiAgICAgICAgICAgIHsgaWQ6IHVzZXIuaWQsIHJvbGU6IHVzZXIucm9sZSB9LAogICAgICAgICAgICBTRUNSRVQsCiAgICAgICAgICAgIHsgZXhwaXJlc0luOiAiMWQiIH0KICAgICAgICApOwoKICAgICAgICByZXMuanNvbih7CiAgICAgICAgICAgIG1lc3NhZ2U6ICJMb2dpbiBzdWNjZXNzZnVsIiwKICAgICAgICAgICAgdG9rZW4sCiAgICAgICAgICAgIHVzZXIKICAgICAgICB9KTsKICAgIH0pOwp9KTsKCm1vZHVsZS5leHBvcnRzID0gcm91dGVyO2E",
+					"AQAAAAAAAAABAAAAAAAAAAAAAABTBgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					7,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAtwYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					12,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAgBAAAAAAAACAEAAAAAAADiAgAAcm91dGVyLnBvc3QoIi9yZWdpc3RlciIsIGFzeW5jIChyZXEsIHJlcykgPT4gewogICAgY29uc3QgeyBuYW1lLCBlbWFpbCwgcGFzc3dvcmQsIHJvbGUgfSA9IHJlcS5ib2R5OwoKICAgIHRyeSB7CiAgICAgICAgY29uc3QgaGFzaGVkUGFzc3dvcmQgPSBhd2FpdCBiY3J5cHQuaGFzaChwYXNzd29yZCwgMTApOwoKICAgICAgICBjb25zdCByZWZlcnJhbF9jb2RlID0gIlJFRiIgKyBEYXRlLm5vdygpOwoKICAgICAgICBjcmVhdGVVc2VyKAogICAgICAgICAgICBuYW1lLAogICAgICAgICAgICBlbWFpbCwKICAgICAgICAgICAgaGFzaGVkUGFzc3dvcmQsCiAgICAgICAgICAgIHJvbGUgfHwgImJ1eWVyIiwKICAgICAgICAgICAgcmVmZXJyYWxfY29kZSwKICAgICAgICAgICAgbnVsbCwKICAgICAgICAgICAgKGVyciwgdXNlcklkKSA9PiB7CiAgICAgICAgICAgICAgICBpZiAoZXJyKSByZXR1cm4gcmVzLnN0YXR1cyg1MDApLmpzb24oZXJyKTsKCiAgICAgICAgICAgICAgICByZXMuanNvbih7CiAgICAgICAgICAgICAgICAgICAgbWVzc2FnZTogIlVzZXIgcmVnaXN0ZXJlZCBzdWNjZXNzZnVsbHkiLAogICAgICAgICAgICAgICAgICAgIHVzZXJJZCwKICAgICAgICAgICAgICAgICAgICByZWZlcnJhbF9jb2RlCiAgICAgICAgICAgICAgICB9KTsKICAgICAgICAgICAgfQogICAgICAgICk7CgogICAgfSBjYXRjaCAoZXJyKSB7CiAgICAgICAgcmVzLnN0YXR1cyg1MDApLmpzb24oZXJyKTsKICAgIH0KfSk7",
+					"AQAAAAAAAAABAAAACAEAAAAAAADqAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					13,
+					1,
+					"paste",
+					null,
+					"AQAAAAgBAAAAAAAAxwYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAACAEAAAAAAAAIAQAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		}
+	],
+	"build_system": "",
+	"build_system_choices":
+	[
+	],
+	"build_varint": "",
+	"command_palette":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"console":
+	{
+		"height": 0.0,
+		"history":
+		[
+		]
+	},
+	"distraction_free":
+	{
+		"menu_visible": true,
+		"show_minimap": false,
+		"show_open_files": false,
+		"show_tabs": false,
+		"side_bar_visible": false,
+		"status_bar_visible": false
+	},
+	"expanded_folders":
+	[
+		"/Users/macbook/Desktop/easybuy",
+		"/Users/macbook/Desktop/easybuy/backend",
+		"/Users/macbook/Desktop/easybuy/backend/routes"
+	],
+	"file_history":
+	[
+		"/Users/macbook/Desktop/easybuy/backend/db.js",
+		"/Users/macbook/Desktop/easybuy/backend/server.js",
+		"/Users/macbook/Desktop/myportfolio/my portfolio.sublime-project",
+		"/Users/macbook/Desktop/myportfolio/style.css",
+		"/Users/macbook/Desktop/myportfolio/index.html",
+		"/Users/macbook/Documents/style.css",
+		"/Users/macbook/Documents/index.html",
+		"/Users/macbook/Desktop/my portfolio/porfolio.html",
+		"/Users/macbook/Documents/multi_user_youtube.py"
+	],
+	"find":
+	{
+		"height": 0.0
+	},
+	"find_in_files":
+	{
+		"height": 0.0,
+		"where_history":
+		[
+		]
+	},
+	"find_state":
+	{
+		"case_sensitive": false,
+		"find_history":
+		[
+		],
+		"highlight": true,
+		"in_selection": false,
+		"preserve_case": false,
+		"regex": false,
+		"replace_history":
+		[
+		],
+		"reverse": false,
+		"scrollbar_highlights": true,
+		"show_context": true,
+		"use_buffer2": true,
+		"use_gitignore": true,
+		"whole_word": false,
+		"wrap": true
+	},
+	"groups":
+	[
+		{
+			"sheets":
+			[
+				{
+					"buffer": 0,
+					"file": "server.js",
+					"selected": true,
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 607,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								417,
+								417
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/JavaScript/JavaScript.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 0,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 1,
+					"file": "routes/products.js",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 1021,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								1021,
+								1021
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/JavaScript/JavaScript.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 29.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 1,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 2,
+					"file": "db.js",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 976,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								776,
+								776
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/JavaScript/JavaScript.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 2,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 3,
+					"file": "routes/transactions.js",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 1547,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								1547,
+								1547
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/JavaScript/JavaScript.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 3,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 4,
+					"file": "models/userModel.js",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 613,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								28,
+								28
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/JavaScript/JavaScript.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 4,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 5,
+					"file": "routes/auth.js",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 2452,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								1735,
+								1735
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/JavaScript/JavaScript.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 5,
+					"stack_multiselect": false,
+					"type": "text"
+				}
+			]
+		}
+	],
+	"incremental_find":
+	{
+		"height": 0.0
+	},
+	"input":
+	{
+		"height": 36.0
+	},
+	"layout":
+	{
+		"cells":
+		[
+			[
+				0,
+				0,
+				1,
+				1
+			]
+		],
+		"cols":
+		[
+			0.0,
+			1.0
+		],
+		"rows":
+		[
+			0.0,
+			1.0
+		]
+	},
+	"menu_visible": true,
+	"output.find_results":
+	{
+		"height": 0.0,
+		"history":
+		[
+		]
+	},
+	"pinned_build_system": "",
+	"project": "Easybuy.sublime-project",
+	"replace":
+	{
+		"height": 0.0
+	},
+	"save_all_on_build": true,
+	"select_file":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"select_project":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"select_symbol":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"selected_group": 0,
+	"settings":
+	{
+	},
+	"show_minimap": true,
+	"show_open_files": false,
+	"show_tabs": true,
+	"side_bar_visible": true,
+	"side_bar_width": 150.0,
+	"status_bar_visible": true,
+	"template_settings":
+	{
+	}
+}
