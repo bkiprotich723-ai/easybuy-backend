@@ -2,6 +2,7 @@ const jwt = require("jsonwebtoken");
 
 const SECRET = "easybuy_secret_key";
 
+// VERIFY TOKEN
 const verifyToken = (req, res, next) => {
     const authHeader = req.headers.authorization;
 
@@ -20,7 +21,7 @@ const verifyToken = (req, res, next) => {
     }
 };
 
-// ROLE CHECK FACTORY (IMPORTANT UPGRADE)
+// ROLE-BASED ACCESS CONTROL (ADMIN / SELLER / ANY ROLE)
 const authorizeRoles = (...roles) => {
     return (req, res, next) => {
         if (!req.user || !roles.includes(req.user.role)) {
