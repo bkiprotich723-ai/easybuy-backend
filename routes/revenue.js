@@ -1,104 +1,88 @@
 const express = require("express");
 const db = require("../db");
-const { verifyToken, isAdmin } = require("../middleware/authMiddleware");
+const { verifyToken, authorizeRoles } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
+/**
+ * 📊 ADMIN REVENUE DASHBOARD SUMMARY
+ */
+router.get("/summary", verifyToken, authorizeRoles("admin"), (req, res) => {
 
-// 💰 TOTAL SALES (GMV)
-router.get("/sales", verifyToken, isAdmin, (req, res) => {
+    const queries = {
+        totalUsers: "SELECT COUNT(*) as total FROM users",
+        totalProducts: "SELECT COUNT(*) as total FROM products",
+        totalOrders: "SELECT COUNT(*) as total FROM orders",
+        totalRevenue: "SELECT SUM(amount) as total FROM orders",
+        totalWithdrawals: "SELECT SUM(amount) as total FROM withdrawals WHERE status = 'approved'"
+    };
 
-    db.get(
-        "SELECT SUM(amount) as total_sales FROM orders",
-        [],
-        (err, row) => {
+    const results = {};
 
+    db.get(queries.totalUsers, [], (err, users) => {
+        if (err) return res.status(500).json(err);
+        results.totalUsers = users.total;
+
+        db.get(queries.totalProducts, [], (err, products) => {
             if (err) return res.status(500).json(err);
+            results.totalProducts = products.total;
 
-            res.json({
-                total_sales: row.total_sales || 0
-            });
-        }
-    );
-});
+            db.get(queries.totalOrders, [], (err, orders) => {
+                if (err) return res.status(500).json(err);
+                results.totalOrders = orders.total;
 
-
-// 💸 TOTAL SELLER PAYOUTS
-router.get("/seller-payouts", verifyToken, isAdmin, (req, res) => {
-
-    db.get(
-        "SELECT SUM(amount) as total_payouts FROM seller_earnings",
-        [],
-        (err, row) => {
-
-            if (err) return res.status(500).json(err);
-
-            res.json({
-                total_seller_payouts: row.total_payouts || 0
-            });
-        }
-    );
-});
-
-
-// 💰 PLATFORM COMMISSIONS
-router.get("/commissions", verifyToken, isAdmin, (req, res) => {
-
-    db.get(
-        "SELECT SUM(amount) as total_commissions FROM wallet_transactions WHERE type = 'commission'",
-        [],
-        (err, row) => {
-
-            if (err) return res.status(500).json(err);
-
-            res.json({
-                total_commissions: row.total_commissions || 0
-            });
-        }
-    );
-});
-
-
-// 📊 NET PROFIT
-router.get("/profit", verifyToken, isAdmin, (req, res) => {
-
-    db.get(
-        "SELECT SUM(amount) as sales FROM orders",
-        [],
-        (err, salesRow) => {
-
-            if (err) return res.status(500).json(err);
-
-            db.get(
-                "SELECT SUM(amount) as payouts FROM seller_earnings",
-                [],
-                (err, payoutRow) => {
-
+                db.get(queries.totalRevenue, [], (err, revenue) => {
                     if (err) return res.status(500).json(err);
+                    results.totalRevenue = revenue.total || 0;
 
-                    db.get(
-                        "SELECT SUM(amount) as commissions FROM wallet_transactions WHERE type = 'commission'",
-                        [],
-                        (err, commissionRow) => {
+                    db.get(queries.totalWithdrawals, [], (err, withdrawals) => {
+                        if (err) return res.status(500).json(err);
+                        results.totalWithdrawals = withdrawals.total || 0;
 
-                            if (err) return res.status(500).json(err);
+                        res.json(results);
+                    });
+                });
+            });
+        });
+    });
+});
 
-                            const sales = salesRow.sales || 0;
-                            const payouts = payoutRow.payouts || 0;
-                            const commissions = commissionRow.commissions || 0;
+/**
+ * 📈 TOP SELLING PRODUCTS
+ */
+router.get("/top-products", verifyToken, authorizeRoles("admin"), (req, res) => {
 
-                            const profit = sales - payouts - commissions;
+    db.all(
+        `SELECT p.name, SUM(se.amount) as total_earned
+         FROM seller_earnings se
+         JOIN products p ON se.order_id = p.id
+         GROUP BY p.name
+         ORDER BY total_earned DESC
+         LIMIT 5`,
+        [],
+        (err, rows) => {
+            if (err) return res.status(500).json(err);
 
-                            res.json({
-                                total_sales: sales,
-                                total_payouts: payouts,
-                                total_commissions: commissions,
-                                net_profit: profit
-                            });
-                        }
-                    );
-                }
-            );
+            res.json(rows);
+        }
+    );
+});
+
+/**
+ * 💰 DAILY REVENUE (OPTIONAL ANALYTICS)
+ */
+router.get("/daily", verifyToken, authorizeRoles("admin"), (req, res) => {
+
+    db.all(
+        `SELECT DATE(created_at) as date, SUM(amount) as revenue
+         FROM orders
+         GROUP BY DATE(created_at)
+         ORDER BY date DESC`,
+        [],
+        (err, rows) => {
+            if (err) return res.status(500).json(err);
+
+            res.json(rows);
         }
     );
 });

@@ -1,10 +1,11 @@
 const express = require("express");
 const db = require("../db");
-const { verifyToken, isAdmin } = require("../middleware/authMiddleware");
+const { verifyToken, authorizeRoles } = require("../middleware/authMiddleware");
+
 const router = express.Router();
 
 // TOTAL USERS
-router.get("/users", verifyToken, isAdmin, (req, res) => {
+router.get("/users", verifyToken, authorizeRoles("admin"), (req, res) => {
     db.get(
         "SELECT COUNT(*) as total_users FROM users",
         [],
@@ -16,7 +17,7 @@ router.get("/users", verifyToken, isAdmin, (req, res) => {
 });
 
 // TOTAL PRODUCTS
-router.get("/products", verifyToken, isAdmin, (req, res) => {
+router.get("/products", verifyToken, authorizeRoles("admin"), (req, res) => {
     db.get(
         "SELECT COUNT(*) as total_products FROM products",
         [],
@@ -28,7 +29,7 @@ router.get("/products", verifyToken, isAdmin, (req, res) => {
 });
 
 // TOTAL ORDERS
-router.get("/orders", verifyToken, isAdmin, (req, res) => {
+router.get("/orders", verifyToken, authorizeRoles("admin"), (req, res) => {
     db.get(
         "SELECT COUNT(*) as total_orders FROM orders",
         [],
@@ -40,7 +41,7 @@ router.get("/orders", verifyToken, isAdmin, (req, res) => {
 });
 
 // TOTAL COMMISSIONS
-router.get("/commissions", verifyToken, isAdmin, (req, res) => {
+router.get("/commissions", verifyToken, authorizeRoles("admin"), (req, res) => {
     db.get(
         "SELECT SUM(amount) as total_commissions FROM commissions",
         [],
@@ -50,84 +51,96 @@ router.get("/commissions", verifyToken, isAdmin, (req, res) => {
         }
     );
 });
+
 // VIEW ALL WITHDRAWALS
-router.get("/withdrawals", verifyToken, isAdmin, (req, res) => {
+router.get("/withdrawals", verifyToken, authorizeRoles("admin"), (req, res) => {
     db.all(
         "SELECT * FROM withdrawals ORDER BY created_at DESC",
         [],
         (err, rows) => {
             if (err) return res.status(500).json(err);
-
             res.json(rows);
         }
     );
 });
+
 // APPROVE WITHDRAWAL
-router.post("/withdrawals/:id/approve", verifyToken, isAdmin, (req, res) => {
+router.post(
+    "/withdrawals/:id/approve",
+    verifyToken,
+    authorizeRoles("admin"),
+    (req, res) => {
 
-    const withdrawalId = req.params.id;
+        const withdrawalId = req.params.id;
 
-    // 1. Get withdrawal first
-    db.get(
-        "SELECT * FROM withdrawals WHERE id = ?",
-        [withdrawalId],
-        (err, withdrawal) => {
+        db.get(
+            "SELECT * FROM withdrawals WHERE id = ?",
+            [withdrawalId],
+            (err, withdrawal) => {
 
-            if (err) return res.status(500).json(err);
+                if (err) return res.status(500).json(err);
 
-            if (!withdrawal) {
-                return res.status(404).json({ message: "Withdrawal not found" });
-            }
-
-            if (withdrawal.status === "approved") {
-                return res.json({ message: "Already approved" });
-            }
-
-            // 2. Get wallet
-            db.get(
-                "SELECT * FROM wallets WHERE user_id = ?",
-                [withdrawal.user_id],
-                (err, wallet) => {
-
-                    if (!wallet) {
-                        return res.status(400).json({ message: "Wallet not found" });
-                    }
-
-                    if (wallet.balance < withdrawal.amount) {
-                        return res.status(400).json({ message: "Insufficient balance" });
-                    }
-
-                    // 3. Deduct wallet
-                    db.run(
-                        "UPDATE wallets SET balance = balance - ? WHERE user_id = ?",
-                        [withdrawal.amount, withdrawal.user_id]
-                    );
-
-                    // 4. Record transaction
-                    db.run(
-                        `INSERT INTO wallet_transactions (user_id, type, amount, description)
-                         VALUES (?, ?, ?, ?)`,
-                        [
-                            withdrawal.user_id,
-                            "withdrawal",
-                            -withdrawal.amount,
-                            "Withdrawal approved"
-                        ]
-                    );
-
-                    // 5. Update withdrawal status
-                    db.run(
-                        "UPDATE withdrawals SET status = 'approved' WHERE id = ?",
-                        [withdrawalId]
-                    );
-
-                    res.json({
-                        message: "Withdrawal approved and processed safely"
+                if (!withdrawal) {
+                    return res.status(404).json({
+                        message: "Withdrawal not found"
                     });
                 }
-            );
-        }
-    );
-});
+
+                if (withdrawal.status === "approved") {
+                    return res.json({
+                        message: "Already approved"
+                    });
+                }
+
+                db.get(
+                    "SELECT * FROM wallets WHERE user_id = ?",
+                    [withdrawal.user_id],
+                    (err, wallet) => {
+
+                        if (err) return res.status(500).json(err);
+
+                        if (!wallet) {
+                            return res.status(400).json({
+                                message: "Wallet not found"
+                            });
+                        }
+
+                        if (wallet.balance < withdrawal.amount) {
+                            return res.status(400).json({
+                                message: "Insufficient balance"
+                            });
+                        }
+
+                        db.run(
+                            "UPDATE wallets SET balance = balance - ? WHERE user_id = ?",
+                            [withdrawal.amount, withdrawal.user_id]
+                        );
+
+                        db.run(
+                            `INSERT INTO wallet_transactions
+                            (user_id, type, amount, description)
+                            VALUES (?, ?, ?, ?)`,
+                            [
+                                withdrawal.user_id,
+                                "withdrawal",
+                                -withdrawal.amount,
+                                "Withdrawal approved"
+                            ]
+                        );
+
+                        db.run(
+                            "UPDATE withdrawals SET status = 'approved' WHERE id = ?",
+                            [withdrawalId]
+                        );
+
+                        res.json({
+                            message: "Withdrawal approved and processed safely"
+                        });
+                    }
+                );
+            }
+        );
+    }
+);
 
 module.exports = router;
