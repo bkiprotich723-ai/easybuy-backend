@@ -4,87 +4,61 @@ const { verifyToken, authorizeRoles } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
-/**
- * 📊 ADMIN REVENUE DASHBOARD SUMMARY
- */
-router.get("/summary", verifyToken, authorizeRoles("admin"), (req, res) => {
+// 📊 ADMIN REVENUE SUMMARY
+router.get("/summary", verifyToken, authorizeRoles("admin"), async (req, res) => {
+    try {
+        const [users, products, orders, revenue, withdrawals] = await Promise.all([
+            db.query("SELECT COUNT(*) as total FROM users"),
+            db.query("SELECT COUNT(*) as total FROM products"),
+            db.query("SELECT COUNT(*) as total FROM orders"),
+            db.query("SELECT SUM(amount) as total FROM orders"),
+            db.query("SELECT SUM(amount) as total FROM withdrawals WHERE status = 'approved'")
+        ]);
 
-    const queries = {
-        totalUsers: "SELECT COUNT(*) as total FROM users",
-        totalProducts: "SELECT COUNT(*) as total FROM products",
-        totalOrders: "SELECT COUNT(*) as total FROM orders",
-        totalRevenue: "SELECT SUM(amount) as total FROM orders",
-        totalWithdrawals: "SELECT SUM(amount) as total FROM withdrawals WHERE status = 'approved'"
-    };
-
-    const results = {};
-
-    db.get(queries.totalUsers, [], (err, users) => {
-        if (err) return res.status(500).json(err);
-        results.totalUsers = users.total;
-
-        db.get(queries.totalProducts, [], (err, products) => {
-            if (err) return res.status(500).json(err);
-            results.totalProducts = products.total;
-
-            db.get(queries.totalOrders, [], (err, orders) => {
-                if (err) return res.status(500).json(err);
-                results.totalOrders = orders.total;
-
-                db.get(queries.totalRevenue, [], (err, revenue) => {
-                    if (err) return res.status(500).json(err);
-                    results.totalRevenue = revenue.total || 0;
-
-                    db.get(queries.totalWithdrawals, [], (err, withdrawals) => {
-                        if (err) return res.status(500).json(err);
-                        results.totalWithdrawals = withdrawals.total || 0;
-
-                        res.json(results);
-                    });
-                });
-            });
+        res.json({
+            totalUsers:       parseInt(users.rows[0].total),
+            totalProducts:    parseInt(products.rows[0].total),
+            totalOrders:      parseInt(orders.rows[0].total),
+            totalRevenue:     parseFloat(revenue.rows[0].total) || 0,
+            totalWithdrawals: parseFloat(withdrawals.rows[0].total) || 0
         });
-    });
+
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 });
 
-/**
- * 📈 TOP SELLING PRODUCTS
- */
-router.get("/top-products", verifyToken, authorizeRoles("admin"), (req, res) => {
-
-    db.all(
-        `SELECT p.name, SUM(se.amount) as total_earned
-         FROM seller_earnings se
-         JOIN products p ON se.order_id = p.id
-         GROUP BY p.name
-         ORDER BY total_earned DESC
-         LIMIT 5`,
-        [],
-        (err, rows) => {
-            if (err) return res.status(500).json(err);
-
-            res.json(rows);
-        }
-    );
+// 📈 TOP SELLING PRODUCTS (fixed JOIN)
+router.get("/top-products", verifyToken, authorizeRoles("admin"), async (req, res) => {
+    try {
+        const result = await db.query(
+            `SELECT p.name, SUM(se.amount) as total_earned
+             FROM seller_earnings se
+             JOIN orders o ON se.order_id = o.id
+             JOIN products p ON o.product_id = p.id
+             GROUP BY p.name
+             ORDER BY total_earned DESC
+             LIMIT 5`
+        );
+        res.json(result.rows);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 });
 
-/**
- * 💰 DAILY REVENUE (OPTIONAL ANALYTICS)
- */
-router.get("/daily", verifyToken, authorizeRoles("admin"), (req, res) => {
-
-    db.all(
-        `SELECT DATE(created_at) as date, SUM(amount) as revenue
-         FROM orders
-         GROUP BY DATE(created_at)
-         ORDER BY date DESC`,
-        [],
-        (err, rows) => {
-            if (err) return res.status(500).json(err);
-
-            res.json(rows);
-        }
-    );
+// 💰 DAILY REVENUE
+router.get("/daily", verifyToken, authorizeRoles("admin"), async (req, res) => {
+    try {
+        const result = await db.query(
+            `SELECT DATE(created_at) as date, SUM(amount) as revenue
+             FROM orders
+             GROUP BY DATE(created_at)
+             ORDER BY date DESC`
+        );
+        res.json(result.rows);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 });
 
 module.exports = router;

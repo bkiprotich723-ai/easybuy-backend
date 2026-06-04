@@ -4,23 +4,23 @@ const { verifyToken, authorizeRoles } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
-/**
- * 📊 DASHBOARD STATS
- */
-router.get("/stats", verifyToken, authorizeRoles("admin"), (req, res) => {
+// 📊 DASHBOARD STATS
+router.get("/stats", verifyToken, authorizeRoles("admin"), async (req, res) => {
     try {
-        const users = db.prepare("SELECT COUNT(*) as total FROM users").get();
-        const products = db.prepare("SELECT COUNT(*) as total FROM products").get();
-        const orders = db.prepare("SELECT COUNT(*) as total FROM orders").get();
-        const revenue = db.prepare("SELECT SUM(amount) as total FROM orders").get();
-        const commissions = db.prepare("SELECT SUM(amount) as total FROM wallet_transactions WHERE type = 'commission'").get();
+        const [users, products, orders, revenue, commissions] = await Promise.all([
+            db.query("SELECT COUNT(*) as total FROM users"),
+            db.query("SELECT COUNT(*) as total FROM products"),
+            db.query("SELECT COUNT(*) as total FROM orders"),
+            db.query("SELECT SUM(amount) as total FROM orders"),
+            db.query("SELECT SUM(amount) as total FROM wallet_transactions WHERE type = 'commission'")
+        ]);
 
         res.json({
-            total_users: users.total,
-            total_products: products.total,
-            total_orders: orders.total,
-            total_revenue: revenue.total || 0,
-            total_commissions: commissions.total || 0
+            total_users: parseInt(users.rows[0].total),
+            total_products: parseInt(products.rows[0].total),
+            total_orders: parseInt(orders.rows[0].total),
+            total_revenue: parseFloat(revenue.rows[0].total) || 0,
+            total_commissions: parseFloat(commissions.rows[0].total) || 0
         });
 
     } catch (err) {
@@ -28,116 +28,112 @@ router.get("/stats", verifyToken, authorizeRoles("admin"), (req, res) => {
     }
 });
 
-/**
- * 📦 ALL PRODUCTS (ADMIN VIEW)
- */
-router.get("/products", verifyToken, authorizeRoles("admin"), (req, res) => {
+// 📦 ALL PRODUCTS (ADMIN VIEW)
+router.get("/products", verifyToken, authorizeRoles("admin"), async (req, res) => {
     try {
-        const products = db.prepare("SELECT * FROM products ORDER BY created_at DESC").all();
-        res.json(products);
+        const result = await db.query("SELECT * FROM products ORDER BY created_at DESC");
+        res.json(result.rows);
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
 
-/**
- * 👥 ALL USERS
- */
-router.get("/users", verifyToken, authorizeRoles("admin"), (req, res) => {
+// 👥 ALL USERS
+router.get("/users", verifyToken, authorizeRoles("admin"), async (req, res) => {
     try {
-        const users = db.prepare("SELECT id, name, email, role, created_at FROM users").all();
-        res.json(users);
+        const result = await db.query("SELECT id, name, email, role, created_at FROM users");
+        res.json(result.rows);
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
 
-/**
- * 💰 ALL ORDERS
- */
-router.get("/orders", verifyToken, authorizeRoles("admin"), (req, res) => {
+// 💰 ALL ORDERS
+router.get("/orders", verifyToken, authorizeRoles("admin"), async (req, res) => {
     try {
-        const orders = db.prepare(`
+        const result = await db.query(`
             SELECT o.*, p.name as product_name
             FROM orders o
             JOIN products p ON o.product_id = p.id
             ORDER BY o.created_at DESC
-        `).all();
-
-        res.json(orders);
+        `);
+        res.json(result.rows);
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
 
-/**
- * 💸 ALL WITHDRAWALS
- */
-router.get("/withdrawals", verifyToken, authorizeRoles("admin"), (req, res) => {
+// 💸 ALL WITHDRAWALS
+router.get("/withdrawals", verifyToken, authorizeRoles("admin"), async (req, res) => {
     try {
-        const withdrawals = db.prepare(`
-            SELECT * FROM withdrawals
-            ORDER BY created_at DESC
-        `).all();
-
-        res.json(withdrawals);
+        const result = await db.query("SELECT * FROM withdrawals ORDER BY created_at DESC");
+        res.json(result.rows);
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
 
-/**
- * ✅ APPROVE WITHDRAWAL
- */
-router.post("/withdrawals/:id/approve", verifyToken, authorizeRoles("admin"), (req, res) => {
+// ✅ APPROVE WITHDRAWAL
+router.post("/withdrawals/:id/approve", verifyToken, authorizeRoles("admin"), async (req, res) => {
+    const client = await db.connect();
     try {
-        const id = req.params.id;
+        await client.query("BEGIN");
 
-        const withdrawal = db.prepare(
-            "SELECT * FROM withdrawals WHERE id = ?"
-        ).get(id);
+        const { id } = req.params;
+
+        const withdrawalResult = await client.query(
+            "SELECT * FROM withdrawals WHERE id = $1",
+            [id]
+        );
+        const withdrawal = withdrawalResult.rows[0];
 
         if (!withdrawal) {
+            await client.query("ROLLBACK");
             return res.status(404).json({ message: "Withdrawal not found" });
         }
 
         if (withdrawal.status === "approved") {
+            await client.query("ROLLBACK");
             return res.json({ message: "Already approved" });
         }
 
-        const wallet = db.prepare(
-            "SELECT * FROM wallets WHERE user_id = ?"
-        ).get(withdrawal.user_id);
+        const walletResult = await client.query(
+            "SELECT * FROM wallets WHERE user_id = $1",
+            [withdrawal.user_id]
+        );
+        const wallet = walletResult.rows[0];
 
         if (!wallet || wallet.balance < withdrawal.amount) {
+            await client.query("ROLLBACK");
             return res.status(400).json({ message: "Insufficient balance" });
         }
 
-        // deduct wallet
-        db.prepare(
-            "UPDATE wallets SET balance = balance - ? WHERE user_id = ?"
-        ).run(withdrawal.amount, withdrawal.user_id);
-
-        // log transaction
-        db.prepare(`
-            INSERT INTO wallet_transactions (user_id, type, amount, description)
-            VALUES (?, ?, ?, ?)
-        `).run(
-            withdrawal.user_id,
-            "withdrawal",
-            -withdrawal.amount,
-            "Withdrawal approved"
+        // Deduct wallet
+        await client.query(
+            "UPDATE wallets SET balance = balance - $1 WHERE user_id = $2",
+            [withdrawal.amount, withdrawal.user_id]
         );
 
-        // update withdrawal status
-        db.prepare(
-            "UPDATE withdrawals SET status = 'approved' WHERE id = ?"
-        ).run(id);
+        // Log transaction
+        await client.query(
+            "INSERT INTO wallet_transactions (user_id, type, amount, description) VALUES ($1, $2, $3, $4)",
+            [withdrawal.user_id, "withdrawal", -withdrawal.amount, "Withdrawal approved"]
+        );
 
+        // Update withdrawal status
+        await client.query(
+            "UPDATE withdrawals SET status = 'approved' WHERE id = $1",
+            [id]
+        );
+
+        await client.query("COMMIT");
         res.json({ message: "Withdrawal approved successfully" });
 
     } catch (err) {
+        await client.query("ROLLBACK");
         res.status(500).json({ error: err.message });
+    } finally {
+        client.release();
     }
 });
 

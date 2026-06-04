@@ -3,88 +3,102 @@ const db = require("../db");
 
 const router = express.Router();
 
-/**
- * 🛒 BUY PRODUCT (CORE TRANSACTION FLOW)
- */
-router.post("/buy", (req, res) => {
+// 🛒 BUY PRODUCT (CORE TRANSACTION FLOW)
+router.post("/buy", async (req, res) => {
     const { product_id } = req.body;
-    const buyer_id = req.user?.id; // (IMPORTANT: assume auth middleware used)
+    const buyer_id = req.user?.id;
 
+    const client = await db.connect();
     try {
+        await client.query("BEGIN");
+
         // 1. Get product
-        const product = db.prepare(
-            "SELECT * FROM products WHERE id = ?"
-        ).get(product_id);
+        const productResult = await client.query(
+            "SELECT * FROM products WHERE id = $1",
+            [product_id]
+        );
+        const product = productResult.rows[0];
 
         if (!product) {
+            await client.query("ROLLBACK");
             return res.status(404).json({ message: "Product not found" });
         }
 
         const amount = product.price;
 
         // 2. Create order
-        const order = db.prepare(`
-            INSERT INTO orders (buyer_id, product_id, amount)
-            VALUES (?, ?, ?)
-        `).run(buyer_id, product_id, amount);
+        const orderResult = await client.query(
+            "INSERT INTO orders (buyer_id, product_id, amount) VALUES ($1, $2, $3) RETURNING id",
+            [buyer_id, product_id, amount]
+        );
+        const orderId = orderResult.rows[0].id;
 
-        const orderId = order.lastInsertRowid;
-
-        // 3. Seller earnings (90%)
+        // 3. Seller earnings (90%) — record + credit wallet + log
         const sellerAmount = amount * 0.90;
 
-        db.prepare(`
-            INSERT INTO seller_earnings (seller_id, order_id, amount)
-            VALUES (?, ?, ?)
-        `).run(product.seller_id, orderId, sellerAmount);
+        await client.query(
+            "INSERT INTO seller_earnings (seller_id, order_id, amount) VALUES ($1, $2, $3)",
+            [product.seller_id, orderId, sellerAmount]
+        );
+
+        await client.query(
+            "UPDATE wallets SET balance = balance + $1 WHERE user_id = $2",
+            [sellerAmount, product.seller_id]
+        );
+
+        await client.query(
+            `INSERT INTO wallet_transactions (user_id, type, amount, description)
+             VALUES ($1, 'sale', $2, $3)`,
+            [product.seller_id, sellerAmount, `Sale from order #${orderId}`]
+        );
 
         // 4. Referral commission (10%)
-        const buyer = db.prepare(
-            "SELECT referred_by FROM users WHERE id = ?"
-        ).get(buyer_id);
+        const buyerResult = await client.query(
+            "SELECT referred_by FROM users WHERE id = $1",
+            [buyer_id]
+        );
+        const buyer = buyerResult.rows[0];
 
-        if (buyer && buyer.referred_by) {
-
-            const referrer = db.prepare(
-                "SELECT id FROM users WHERE referral_code = ?"
-            ).get(buyer.referred_by);
+        if (buyer?.referred_by) {
+            const referrerResult = await client.query(
+                "SELECT id FROM users WHERE referral_code = $1",
+                [buyer.referred_by]
+            );
+            const referrer = referrerResult.rows[0];
 
             if (referrer) {
-
                 const commission = amount * 0.10;
 
-                // ensure wallet exists
-                let wallet = db.prepare(
-                    "SELECT * FROM wallets WHERE user_id = ?"
-                ).get(referrer.id);
+                // Ensure wallet exists for referrer
+                const walletResult = await client.query(
+                    "SELECT id FROM wallets WHERE user_id = $1",
+                    [referrer.id]
+                );
 
-                if (!wallet) {
-                    db.prepare(
-                        "INSERT INTO wallets (user_id, balance) VALUES (?, 0)"
-                    ).run(referrer.id);
-
-                    wallet = { balance: 0 };
+                if (!walletResult.rows[0]) {
+                    await client.query(
+                        "INSERT INTO wallets (user_id, balance) VALUES ($1, 0)",
+                        [referrer.id]
+                    );
                 }
 
-                // update wallet
-                db.prepare(
-                    "UPDATE wallets SET balance = balance + ? WHERE user_id = ?"
-                ).run(commission, referrer.id);
+                // Credit commission
+                await client.query(
+                    "UPDATE wallets SET balance = balance + $1 WHERE user_id = $2",
+                    [commission, referrer.id]
+                );
 
-                // transaction log
-                db.prepare(`
-                    INSERT INTO wallet_transactions (user_id, type, amount, description)
-                    VALUES (?, ?, ?, ?)
-                `).run(
-                    referrer.id,
-                    "commission",
-                    commission,
-                    `Earned from order #${orderId}`
+                // Log commission
+                await client.query(
+                    `INSERT INTO wallet_transactions (user_id, type, amount, description)
+                     VALUES ($1, 'commission', $2, $3)`,
+                    [referrer.id, commission, `Referral commission from order #${orderId}`]
                 );
             }
         }
 
-        // 5. RESPONSE
+        await client.query("COMMIT");
+
         res.json({
             message: "Purchase successful",
             order_id: orderId,
@@ -92,7 +106,10 @@ router.post("/buy", (req, res) => {
         });
 
     } catch (err) {
+        await client.query("ROLLBACK");
         res.status(500).json({ error: err.message });
+    } finally {
+        client.release();
     }
 });
 

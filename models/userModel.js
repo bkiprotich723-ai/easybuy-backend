@@ -1,20 +1,20 @@
-const db = require("../db");
+const pool = require("../db");
 
 // CREATE USER
-const createUser = (name, email, password, role, referral_code, referred_by, callback) => {
+const createUser = async (name, email, password, role, referral_code, referred_by) => {
     const sql = `
         INSERT INTO users (name, email, password, role, referral_code, referred_by)
-        VALUES (?, ?, ?, ?, ?, ?)
+        VALUES ($1, $2, $3, $4, $5, $6)
+        RETURNING id
     `;
-
-    db.run(sql, [name, email, password, role, referral_code, referred_by], function (err) {
-        callback(err, this?.lastID);
-    });
+    const result = await pool.query(sql, [name, email, password, role, referral_code, referred_by]);
+    return result.rows[0].id;
 };
 
 // FIND USER
-const findUserByEmail = (email, callback) => {
-    db.get(`SELECT * FROM users WHERE email = ?`, [email], callback);
+const findUserByEmail = async (email) => {
+    const result = await pool.query(`SELECT * FROM users WHERE email = $1`, [email]);
+    return result.rows[0]; // undefined if not found
 };
 
 module.exports = {

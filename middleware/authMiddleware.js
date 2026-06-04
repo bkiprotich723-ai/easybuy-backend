@@ -1,7 +1,6 @@
 const jwt = require("jsonwebtoken");
 
-const SECRET = "easybuy_secret_key";
-
+const SECRET = process.env.JWT_SECRET || "easybuy_secret_key";
 // VERIFY TOKEN
 const verifyToken = (req, res, next) => {
     const authHeader = req.headers.authorization;
