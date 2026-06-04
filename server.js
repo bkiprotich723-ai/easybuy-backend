@@ -29,6 +29,9 @@ app.use("/api/transactions", verifyToken, transactionRoutes);
 app.get("/", (req, res) => {
     res.send("Easy Buy Backend Running 🚀");
 });
+app.get("/", (req, res) => {
+    res.send("EasyBuy API is running 🚀");
+});    
 
 const PORT = 5000;
 
