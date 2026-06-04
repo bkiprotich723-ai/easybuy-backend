@@ -1,70 +1,73 @@
-const sqlite3 = require("sqlite3").verbose();
+const Database = require("better-sqlite3");
+const path = require("path");
 
-const db = new sqlite3.Database("./easybuy.db");
+// Database file (stored in project root)
+const db = new Database(path.join(__dirname, "easybuy.db"), {
+    verbose: console.log
+});
 
+// Enable foreign keys (important for relational data)
+db.exec("PRAGMA foreign_keys = ON");
+
+// ==========================
 // USERS TABLE
-db.run(`
+// ==========================
+db.exec(`
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT,
     email TEXT UNIQUE,
     password TEXT,
-    role TEXT,
+    role TEXT DEFAULT 'buyer',
     referral_code TEXT,
-    referred_by TEXT
-)
+    referred_by TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
 `);
 
-// REFERRALS TABLE
-db.run(`
-CREATE TABLE IF NOT EXISTS referrals (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    referrer_id INTEGER,
-    referred_user_id INTEGER,
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-)
-`);
-//PRODUCTS DETAILS
-db.run(`
+// ==========================
+// PRODUCTS TABLE
+// ==========================
+db.exec(`
 CREATE TABLE IF NOT EXISTS products (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT,
-    price REAL,
     seller_id INTEGER,
+    name TEXT,
+    description TEXT,
+    price REAL,
+    image TEXT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-)
+);
 `);
-//WALLET DETAILS
-db.run(`
-CREATE TABLE IF NOT EXISTS wallets (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER,
-    balance REAL DEFAULT 0
-)
-`);
+
+// ==========================
 // ORDERS TABLE
-db.run(`
+// ==========================
+db.exec(`
 CREATE TABLE IF NOT EXISTS orders (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     buyer_id INTEGER,
     product_id INTEGER,
     amount REAL,
-    status TEXT DEFAULT 'completed',
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-)
+);
 `);
-// COMMISSIONS TABLE
-db.run(`
-CREATE TABLE IF NOT EXISTS commissions (
+
+// ==========================
+// WALLETS TABLE
+// ==========================
+db.exec(`
+CREATE TABLE IF NOT EXISTS wallets (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    referrer_id INTEGER,
-    order_id INTEGER,
-    amount REAL,
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-)
+    user_id INTEGER UNIQUE,
+    balance REAL DEFAULT 0
+);
 `);
+
+// ==========================
 // WALLET TRANSACTIONS
-db.run(`
+// ==========================
+db.exec(`
 CREATE TABLE IF NOT EXISTS wallet_transactions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER,
@@ -72,37 +75,35 @@ CREATE TABLE IF NOT EXISTS wallet_transactions (
     amount REAL,
     description TEXT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-)
+);
 `);
-// WITHDRAWAL REQUESTS
-db.run(`
+
+// ==========================
+// WITHDRAWALS
+// ==========================
+db.exec(`
 CREATE TABLE IF NOT EXISTS withdrawals (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER,
     amount REAL,
     status TEXT DEFAULT 'pending',
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-)
+);
 `);
-db.run(`
+
+// ==========================
+// SELLER EARNINGS
+// ==========================
+db.exec(`
 CREATE TABLE IF NOT EXISTS seller_earnings (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     seller_id INTEGER,
     order_id INTEGER,
     amount REAL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-)
-`);
-db.run(`
-CREATE TABLE IF NOT EXISTS withdrawals (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER,
-    amount REAL,
-    status TEXT DEFAULT 'pending',
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-)
+);
 `);
 
-console.log("Database connected");
+console.log("Database connected (better-sqlite3)");
 
 module.exports = db;

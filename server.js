@@ -9,6 +9,8 @@ const withdrawalRoutes = require("./routes/withdrawals");
 const sellerRoutes = require("./routes/seller");
 const revenueRoutes = require("./routes/revenue");
 const sellerDashboardRoutes = require("./routes/sellerDashboard");
+const { verifyToken, authorizeRoles } = require("./middleware/authMiddleware");
+
 
 const app = express();
 
@@ -23,6 +25,7 @@ app.use("/api/withdrawals", withdrawalRoutes);
 app.use("/api/seller", sellerRoutes);
 app.use("/api/revenue", revenueRoutes);
 app.use("/api/seller", sellerDashboardRoutes);
+app.use("/api/transactions", verifyToken, transactionRoutes);
 app.get("/", (req, res) => {
     res.send("Easy Buy Backend Running 🚀");
 });
